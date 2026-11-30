@@ -17,14 +17,14 @@
     grid-template-columns: repeat(5, minmax(0, 1fr));
     padding: 8px 4px calc(7px + env(safe-area-inset-bottom));
     border-top: 1px solid #e8e8e8;
-    border-radius: 16px 16px 0 0;
+    border-radius: 10px 10px 0 0;
     background: #fff;
     box-shadow: -1px -2px 14px #31734387;
   }
 
   .bottomNavSpacer {
     display: block;
-    height: calc(60px + env(safe-area-inset-bottom));
+    height: calc(50px + env(safe-area-inset-bottom));
   }
 
   .navItem {

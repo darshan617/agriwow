@@ -399,11 +399,10 @@ const ProductCard = ({
             <span className={styles.addToCartText}>
               {isOutOfStock ? "Out of Stock" : "Add to Cart"}
             </span>
-            {!isOutOfStock && (
-              <span className={styles.addToCartIcon}>
-                <MdAddShoppingCart className={styles.btnIcon} />
-              </span>
-            )}
+
+            <span className={styles.addToCartIcon}>
+              <MdAddShoppingCart className={styles.btnIcon} />
+            </span>
           </span>
         </button>
 

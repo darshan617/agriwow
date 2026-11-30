@@ -15,6 +15,7 @@ import { GoogleOAuthProvider } from "@react-oauth/google";
 import ProgressBar from "@/custom-hooks/progress-bar/ProgressBar";
 import Link from "next/link";
 import ComingSoonPage from "@/components/coming-soon/ComingSoonPage";
+import MobileBottomNav from "@/components/layout/MobileBottomNav";
 import { trackPageView, trackUserData } from "@/utils/gtm";
 import { useUtmStoreMutation } from "@/redux/apis/utmApi";
 import {
@@ -221,7 +222,18 @@ function AppContent({ Component, pageProps }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router.events]);
 
-  return <Component {...pageProps} />;
+  const isProductDetailsPage = router.pathname.startsWith("/product-details/");
+  const isProductListingPage =
+    router.pathname.startsWith("/product-category/") ||
+    router.pathname === "/best-seller" ||
+    router.pathname.startsWith("/accessories");
+
+  return (
+    <>
+      <Component {...pageProps} />
+      {!isProductDetailsPage && !isProductListingPage && <MobileBottomNav />}
+    </>
+  );
 }
 
 const whatsappHref = `https://wa.me/+919201954770?text=${encodeURIComponent(

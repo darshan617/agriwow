@@ -21,7 +21,15 @@ const MobileBottomNav = () => {
           className={styles.navItem}
         >
           <FiGrid aria-hidden="true" />
-          <span>Categories</span>
+          <span>Products</span>
+        </Link>
+        <Link href="/cart" className={styles.navItem}>
+          <FiShoppingCart aria-hidden="true" />
+          <span>Cart</span>
+        </Link>
+        <Link href="/wishlist" className={styles.navItem}>
+          <FiHeart aria-hidden="true" />
+          <span>Wishlist</span>
         </Link>
         {isLoggedIn ? (
           <Link href="/my-profile" className={styles.navItem}>
@@ -38,14 +46,6 @@ const MobileBottomNav = () => {
             <span>Profile</span>
           </button>
         )}
-        <Link href="/wishlist" className={styles.navItem}>
-          <FiHeart aria-hidden="true" />
-          <span>Wishlist</span>
-        </Link>
-        <Link href="/cart" className={styles.navItem}>
-          <FiShoppingCart aria-hidden="true" />
-          <span>Cart</span>
-        </Link>
       </nav>
       <div className={styles.bottomNavSpacer} aria-hidden="true" />
     </>

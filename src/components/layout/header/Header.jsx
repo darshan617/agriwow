@@ -919,7 +919,7 @@ const Header = ({ scrolled: scrolledFromParent }) => {
                   aria-expanded={productsExpanded}
                   aria-controls="drawer-mega-products"
                 >
-                  {item?.label === "Products" ? "Categories" : item?.label}
+                  {item?.label}
                   <IoChevronDown
                     size={18}
                     className={`${styles.drawerProductsChevron}`}
@@ -980,6 +980,20 @@ const Header = ({ scrolled: scrolledFromParent }) => {
           >
             Wishlist
           </Link>
+          {isLoggedIn && (
+            <Link
+              href="/my-order"
+              className={
+                router.pathname.startsWith("/my-order")
+                  ? styles.navLinkActive
+                  : ""
+              }
+              onClick={closeMenu}
+              prefetch={true}
+            >
+              My Orders
+            </Link>
+          )}
           <Link
             href="/cart"
             className={router.pathname === "/cart" ? styles.navLinkActive : ""}
@@ -992,6 +1006,22 @@ const Header = ({ scrolled: scrolledFromParent }) => {
         <div className={`${styles.drawerTopExtras}`}>
           <TopHeaderExtras variant="drawer" />
         </div>
+        {isLoggedIn && (
+          <div className={styles.drawerLogoutWrap}>
+            <button
+              type="button"
+              className={styles.userSignOutBtn}
+              onClick={() => {
+                closeMenu();
+                handleLogout();
+              }}
+              disabled={isLogoutLoading}
+            >
+              <HiOutlinePower size={18} />
+              <span>{isLogoutLoading ? "Logging out..." : "Logout"}</span>
+            </button>
+          </div>
+        )}
       </aside>
     </header>
   );
