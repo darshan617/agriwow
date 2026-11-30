@@ -24,7 +24,7 @@
 
   .bottomNavSpacer {
     display: block;
-    height: calc(50px + env(safe-area-inset-bottom));
+    height: calc(45px + env(safe-area-inset-bottom));
   }
 
   .navItem {
