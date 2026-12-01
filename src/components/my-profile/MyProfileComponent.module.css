@@ -14,6 +14,10 @@
     justify-content: space-between;
     margin-bottom: 16px;
   }
+
+  .mobileOrdersLink {
+    display: none;
+  }
   
   .profileTitle {
     font-size: 15px;
@@ -141,4 +145,40 @@
   
   .btnSave:hover {
     background-color: #b8e0c6;
+  }
+
+  @media (max-width: 768px) {
+    .mobileOrdersLink {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #1f2937;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .mobileOrdersIcon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #e8f5ee;
+      color: #239c3d;
+      font-size: 18px;
+    }
+
+    .mobileOrdersChevron {
+      width: 18px;
+      height: 18px;
+      margin-left: auto;
+      color: #6b7280;
+    }
   }

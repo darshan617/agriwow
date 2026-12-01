@@ -386,6 +386,7 @@ const Header = ({ scrolled: scrolledFromParent }) => {
 
     const scrollY = window.scrollY;
     const { documentElement } = document;
+    document.body.classList.add("mobileMenuOpen");
     const prevHtmlOverflow = documentElement.style.overflow;
     const prevBodyOverflow = document.body.style.overflow;
     const prevBodyPosition = document.body.style.position;
@@ -406,6 +407,7 @@ const Header = ({ scrolled: scrolledFromParent }) => {
       document.body.style.position = prevBodyPosition;
       document.body.style.top = prevBodyTop;
       document.body.style.width = prevBodyWidth;
+      document.body.classList.remove("mobileMenuOpen");
       window.scrollTo(0, scrollY);
     };
   }, [menuOpen]);
@@ -972,10 +974,58 @@ const Header = ({ scrolled: scrolledFromParent }) => {
               </Link>
             );
           })}
+          {/* <Link
+            href="/wishlist"
+            className={
+              router.pathname === "/wishlist" ? styles.navLinkActive : ""
+            }
+            onClick={closeMenu}
+            prefetch={true}
+          >
+            Wishlist
+          </Link> */}
+          {/* {isLoggedIn && (
+            <Link
+              href="/my-order"
+              className={
+                router.pathname.startsWith("/my-order")
+                  ? styles.navLinkActive
+                  : ""
+              }
+              onClick={closeMenu}
+              prefetch={true}
+            >
+              My Orders
+            </Link>
+          )} */}
+          {/* <Link
+            href="/cart"
+            className={router.pathname === "/cart" ? styles.navLinkActive : ""}
+            onClick={closeMenu}
+            prefetch={true}
+          >
+            Cart
+          </Link> */}
         </div>
         <div className={`${styles.drawerTopExtras}`}>
           <TopHeaderExtras variant="drawer" />
         </div>
+        {isLoggedIn && (
+          <div className={styles.drawerLogoutWrap}>
+            <button
+              type="button"
+              className={styles.userSignOutBtn}
+              onClick={() => {
+                closeMenu();
+                handleLogout();
+              }}
+              disabled={isLogoutLoading}
+            >
+              <HiOutlinePower size={18} />
+              <span>{isLogoutLoading ? "Logging out..." : "Logout"}</span>
+            </button>
+          </div>
+        )}
       </aside>
     </header>
   );

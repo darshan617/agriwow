@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import styles from "@/components/my-profile/MyProfileComponent.module.css";
 import { FaRegEdit } from "react-icons/fa";
+import { FiChevronRight, FiShoppingBag } from "react-icons/fi";
 import {
   useGetMyProfileDetailsQuery,
   useUpdateMyProfileMutation,
@@ -102,6 +104,17 @@ const MyProfileComponent = () => {
             </button>
           )}
         </div>
+
+        <Link href="/my-order" className={styles.mobileOrdersLink}>
+          <span className={styles.mobileOrdersIcon}>
+            <FiShoppingBag aria-hidden="true" />
+          </span>
+          <span>My Orders</span>
+          <FiChevronRight
+            className={styles.mobileOrdersChevron}
+            aria-hidden="true"
+          />
+        </Link>
 
         <div className={styles.profileCard}>
           {fields.map((field, index) => (
