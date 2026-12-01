@@ -386,6 +386,7 @@ const Header = ({ scrolled: scrolledFromParent }) => {
 
     const scrollY = window.scrollY;
     const { documentElement } = document;
+    document.body.classList.add("mobileMenuOpen");
     const prevHtmlOverflow = documentElement.style.overflow;
     const prevBodyOverflow = document.body.style.overflow;
     const prevBodyPosition = document.body.style.position;
@@ -406,6 +407,7 @@ const Header = ({ scrolled: scrolledFromParent }) => {
       document.body.style.position = prevBodyPosition;
       document.body.style.top = prevBodyTop;
       document.body.style.width = prevBodyWidth;
+      document.body.classList.remove("mobileMenuOpen");
       window.scrollTo(0, scrollY);
     };
   }, [menuOpen]);
