@@ -222,16 +222,10 @@ function AppContent({ Component, pageProps }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router.events]);
 
-  const isProductDetailsPage = router.pathname.startsWith("/product-details/");
-  const isProductListingPage =
-    router.pathname.startsWith("/product-category/") ||
-    router.pathname === "/best-seller" ||
-    router.pathname.startsWith("/accessories");
-
   return (
     <>
       <Component {...pageProps} />
-      {!isProductDetailsPage && !isProductListingPage && <MobileBottomNav />}
+      <MobileBottomNav />
     </>
   );
 }
@@ -375,7 +369,7 @@ export default function App({ Component, pageProps, ...rest }) {
                 }
                 @media (max-width: 992px) {
                   .whatsapp-float-btn {
-                    bottom: 90px;
+                    bottom: 145px;
                     right: 18px;
                     padding: 10px 13px;
                     font-size: 20px;
@@ -384,7 +378,7 @@ export default function App({ Component, pageProps, ...rest }) {
                   }
                 }
               `}</style>
-              <FloatingWhatsAppButton />
+              {router?.asPath === "/" && <FloatingWhatsAppButton />}
 
               <style jsx global>{`
                 .back-to-top-btn {
@@ -413,7 +407,7 @@ export default function App({ Component, pageProps, ...rest }) {
                 }
                 @media (max-width: 992px) {
                   .back-to-top-btn {
-                    bottom: 145px;
+                    bottom: 90px;
                     right: 18px;
                     padding: 10px 13px;
                     font-size: 20px;

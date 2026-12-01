@@ -24,7 +24,11 @@
 
   .bottomNavSpacer {
     display: block;
-    height: calc(45px + env(safe-area-inset-bottom));
+    height: calc(53px + env(safe-area-inset-bottom));
+  }
+
+  .productDetailsSpacer {
+    height: calc(120px + env(safe-area-inset-bottom));
   }
 
   .navItem {
@@ -49,6 +53,29 @@
     height: 22px;
     color: #777;
     stroke-width: 1.8;
+  }
+
+  .cartIconWrap {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .cartCount {
+    position: absolute;
+    top: -6px;
+    right: -9px;
+    display: flex;
+    min-width: 16px;
+    height: 16px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #e53935;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
   }
 
   .active {

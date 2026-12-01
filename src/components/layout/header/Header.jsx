@@ -972,15 +972,17 @@ const Header = ({ scrolled: scrolledFromParent }) => {
               </Link>
             );
           })}
-          <Link
+          {/* <Link
             href="/wishlist"
-            className={router.pathname === "/wishlist" ? styles.navLinkActive : ""}
+            className={
+              router.pathname === "/wishlist" ? styles.navLinkActive : ""
+            }
             onClick={closeMenu}
             prefetch={true}
           >
             Wishlist
-          </Link>
-          {isLoggedIn && (
+          </Link> */}
+          {/* {isLoggedIn && (
             <Link
               href="/my-order"
               className={
@@ -993,15 +995,15 @@ const Header = ({ scrolled: scrolledFromParent }) => {
             >
               My Orders
             </Link>
-          )}
-          <Link
+          )} */}
+          {/* <Link
             href="/cart"
             className={router.pathname === "/cart" ? styles.navLinkActive : ""}
             onClick={closeMenu}
             prefetch={true}
           >
             Cart
-          </Link>
+          </Link> */}
         </div>
         <div className={`${styles.drawerTopExtras}`}>
           <TopHeaderExtras variant="drawer" />
