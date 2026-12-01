@@ -15,6 +15,7 @@ import { GoogleOAuthProvider } from "@react-oauth/google";
 import ProgressBar from "@/custom-hooks/progress-bar/ProgressBar";
 import Link from "next/link";
 import ComingSoonPage from "@/components/coming-soon/ComingSoonPage";
+import MobileBottomNav from "@/components/layout/MobileBottomNav";
 import { trackPageView, trackUserData } from "@/utils/gtm";
 import { useUtmStoreMutation } from "@/redux/apis/utmApi";
 import {
@@ -221,7 +222,12 @@ function AppContent({ Component, pageProps }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router.events]);
 
-  return <Component {...pageProps} />;
+  return (
+    <>
+      <Component {...pageProps} />
+      <MobileBottomNav />
+    </>
+  );
 }
 
 const whatsappHref = `https://wa.me/+919201954770?text=${encodeURIComponent(
@@ -361,9 +367,9 @@ export default function App({ Component, pageProps, ...rest }) {
                   width: 50px;
                   height: 50px;
                 }
-                @media (max-width: 500px) {
+                @media (max-width: 992px) {
                   .whatsapp-float-btn {
-                    bottom: 80px;
+                    bottom: 145px;
                     right: 18px;
                     padding: 10px 13px;
                     font-size: 20px;
@@ -372,7 +378,7 @@ export default function App({ Component, pageProps, ...rest }) {
                   }
                 }
               `}</style>
-              <FloatingWhatsAppButton />
+              {router?.asPath === "/" && <FloatingWhatsAppButton />}
 
               <style jsx global>{`
                 .back-to-top-btn {
@@ -399,9 +405,9 @@ export default function App({ Component, pageProps, ...rest }) {
                 .back-to-top-btn:hover {
                   background: #236622;
                 }
-                @media (max-width: 500px) {
+                @media (max-width: 992px) {
                   .back-to-top-btn {
-                    bottom: 18px;
+                    bottom: 90px;
                     right: 18px;
                     padding: 10px 13px;
                     font-size: 20px;

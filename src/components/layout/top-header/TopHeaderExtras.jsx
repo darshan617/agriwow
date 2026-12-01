@@ -18,7 +18,7 @@ export const TopHeaderLeftLinks = () => {
             Shipping & Returns
           </Link>
         </li>
-        {!isLoggedIn && (
+        {/* {!isLoggedIn && (
           <li onClick={openLoginPopup}>
             <Link href="#" prefetch={true}>
               My Profile
@@ -31,7 +31,7 @@ export const TopHeaderLeftLinks = () => {
               My Profile
             </Link>
           </li>
-        )}
+        )} */}
       </ul>
     </div>
   );

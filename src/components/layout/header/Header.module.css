@@ -1185,6 +1185,11 @@
   flex-shrink: 0;
 }
 
+.drawerLogoutWrap {
+  margin-top: auto;
+  padding: 8px 14px 20px;
+}
+
 @media (max-width: 1500px) {
   .headerContainer {
     gap: 24px;
@@ -1349,6 +1354,15 @@
 
   .navLinksDesktop {
     display: none;
+  }
+
+  .actions > .userMenuWrap,
+  .actions > .iconBtn {
+    display: none;
+  }
+
+  .menuToggle {
+    display: flex;
   }
 
   .megaDropdown {

@@ -209,7 +209,7 @@
 
 @media (max-width: 991px) {
   .shopNowButton {
-    padding:  9px;
+    padding: 9px;
     font-size: 9px;
     width: 90px;
   }
@@ -259,11 +259,10 @@
     justify-content: center;
   }
   .shopNowButton {
-    padding:  9px;
+    padding: 9px;
     font-size: 9px;
     width: 80px;
   }
-
 }
 
 @media (max-width: 767px) {
@@ -300,7 +299,7 @@
   }
 
   .shopNowButton {
-    padding:  6px;
+    padding: 6px;
     font-size: 9px;
     width: auto;
   }
@@ -315,7 +314,7 @@
     font-size: 15px !important;
     font-weight: 600;
   }
-  
+
   .topHeaderCenter {
     gap: 20px !important;
   }
@@ -346,7 +345,7 @@
   display: block;
   padding: 12px 0;
   font-size: 15px;
-  color: #323333;
+  color: #545454;
   text-decoration: none;
 }
 

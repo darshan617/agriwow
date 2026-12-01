@@ -1,6 +1,13 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { FiArrowDown, FiFilter } from "react-icons/fi";
 import SeoHead from "@/components/seo/SeoHead";
 import { buildCategorySeoFromProducts } from "@/utils/seo";
 import { IoClose } from "react-icons/io5";
@@ -24,6 +31,7 @@ import {
   saveListingPage,
   shouldRestoreListingPage,
 } from "@/utils/listingPaginationMemory";
+import { BsSortAlphaDown } from "react-icons/bs";
 
 const humanize = (slug = "") =>
   slug
@@ -83,7 +91,9 @@ const getInitialListingPage = (router) => {
 const ProductCategoryList = () => {
   const router = useRouter();
   const { categorySlug, subCategory } = router?.query;
-  const [currentPage, setCurrentPage] = useState(() => getInitialListingPage(router));
+  const [currentPage, setCurrentPage] = useState(() =>
+    getInitialListingPage(router),
+  );
   const skipUrlSyncOnMount = useRef(
     typeof window !== "undefined" &&
       isPopNavigation() &&
@@ -374,7 +384,29 @@ const ProductCategoryList = () => {
     <div>
       {categorySeo ? <SeoHead {...categorySeo} /> : null}
       <div className={`${styles.productSection} container`}>
-        <h2 className={`${styles.title}`}>{categoryName || "Products"}</h2>
+        <div className={styles.titleRow}>
+          <h2 className={styles.title}>{categoryName || "Products"}</h2>
+          <div className={styles.mobileListingActions}>
+            <button
+              type="button"
+              className={styles.mobileListingAction}
+              onClick={openSort}
+              aria-label="Sort products"
+              aria-expanded={sortOpen}
+            >
+              <BsSortAlphaDown aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className={styles.mobileListingAction}
+              onClick={openFilter}
+              aria-label="Filter products"
+              aria-expanded={filterOpen}
+            >
+              <FiFilter aria-hidden="true" />
+            </button>
+          </div>
+        </div>
         <div className={`${styles.breadcrumb}`}>
           <div>
             <ul>
@@ -454,25 +486,6 @@ const ProductCategoryList = () => {
               onPageChange={(page) => goToListingPage(page, { scroll: true })}
             />
           </div>
-        </div>
-
-        <div className={styles.bottomBar}>
-          <button
-            type="button"
-            className={styles.bottomBarBtn}
-            onClick={openSort}
-            aria-expanded={sortOpen}
-          >
-            Sort by
-          </button>
-          <button
-            type="button"
-            className={`${styles.bottomBarBtn} ${filterOpen ? styles.bottomBarBtnActive : ""}`}
-            onClick={openFilter}
-            aria-expanded={filterOpen}
-          >
-            Filter
-          </button>
         </div>
 
         {sortOpen && (

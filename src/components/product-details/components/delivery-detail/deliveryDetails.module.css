@@ -460,6 +460,10 @@
 }
 
 @media (max-width: 991px) {
+  :global(body.mobileMenuOpen) .ddStickyActions {
+    display: none;
+  }
+
   .ddCard {
     position: static;
     margin-left: 0;
@@ -484,8 +488,8 @@
     position: fixed;
     left: 0;
     right: 0;
-    bottom: 0;
-    z-index: 1000;
+    bottom: calc(53px + env(safe-area-inset-bottom));
+    z-index: 998;
     gap: 10px;
     padding: 12px 16px;
     background: #ffffff;
