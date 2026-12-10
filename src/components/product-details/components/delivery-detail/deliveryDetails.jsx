@@ -50,7 +50,7 @@ const infoItems = (deliveryData) => [
   },
   {
     icon: deliveryIcons.returns,
-    title: "2 to 10 Days Free Return",
+    title: "10 Days Free Return",
     desc: null,
     colorClass: "dd-info-title--dark",
   },
